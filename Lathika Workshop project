@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop Registration & Confirmation App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    min-height:100vh;
+    padding:30px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+input,select{
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    grid-column:span 2;
+    padding:12px;
+    border:none;
+    background:#007bff;
+    color:white;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.message{
+    margin-top:15px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.success{
+    color:green;
+}
+
+.error{
+    color:red;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table th{
+    background:#007bff;
+    color:white;
+    padding:10px;
+}
+
+table td{
+    padding:10px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+.list-section{
+    margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Workshop Registration & Confirmation App</h1>
+
+    <div class="card">
+
+        <form id="registrationForm">
+
+            <input type="text" id="name"
+                placeholder="Participant Name" required>
+
+            <input type="email" id="email"
+                placeholder="Email Address" required>
+
+            <input type="tel" id="phone"
+                placeholder="Phone Number" required>
+
+            <select id="workshop" required>
+                <option value="">Select Workshop</option>
+                <option>Web Development</option>
+                <option>Python Programming</option>
+                <option>Artificial Intelligence</option>
+                <option>Data Science</option>
+            </select>
+
+            <button type="submit">Register Now</button>
+
+        </form>
+
+        <div id="message" class="message"></div>
+
+    </div>
+
+    <div class="card list-section">
+
+        <h2>Registered Participants</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Workshop</th>
+                </tr>
+            </thead>
+
+            <tbody id="participantTable">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+let participants = [];
+
+const form = document.getElementById("registrationForm");
+const message = document.getElementById("message");
+const table = document.getElementById("participantTable");
+
+form.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let workshop = document.getElementById("workshop").value;
+
+    let duplicate = participants.find(
+        participant => participant.email === email
+    );
+
+    if(duplicate){
+        message.innerHTML =
+        "❌ Duplicate Entry! This email is already registered.";
+        message.className = "message error";
+        return;
+    }
+
+    let participant = {
+        name,
+        email,
+        phone,
+        workshop
+    };
+
+    participants.push(participant);
+
+    displayParticipants();
+
+    message.innerHTML =
+    "✅ Registration Successful! Confirmation Sent.";
+    message.className = "message success";
+
+    form.reset();
+});
+
+function displayParticipants(){
+
+    table.innerHTML = "";
+
+    participants.forEach(participant => {
+
+        table.innerHTML += `
+        <tr>
+            <td>${participant.name}</td>
+            <td>${participant.email}</td>
+            <td>${participant.phone}</td>
+            <td>${participant.workshop}</td>
+        </tr>
+        `;
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
